@@ -1,0 +1,69 @@
+spring:
+  application:
+    name: library-management-system
+  profiles:
+    active: ${APP_PROFILE:dev}
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:54321}/${DB_NAME:library_management}
+    username: ${DB_USERNAME:library_app}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          time_zone: ${APP_TIMEZONE:Asia/Kolkata}
+        format_sql: true
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  jackson:
+    time-zone: ${APP_TIMEZONE:Asia/Kolkata}
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+app:
+  timezone: ${APP_TIMEZONE:Asia/Kolkata}
+  file-storage:
+    candidate-photos: ${CANDIDATE_PHOTO_STORAGE_PATH:${user.home}/.library-management/private/candidate-photos}
+  bootstrap-admin:
+    email: ${BOOTSTRAP_ADMIN_EMAIL:}
+    password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+    name: ${BOOTSTRAP_ADMIN_NAME:}
+  notifications:
+    email:
+      enabled: ${EMAIL_NOTIFICATIONS_ENABLED:false}
+      from: ${EMAIL_FROM:}
+    reminder-cron: ${SUBSCRIPTION_REMINDER_CRON:0 0 8 * * *}
+  jwt:
+    secret: ${JWT_SECRET}
+    issuer: ${JWT_ISSUER:library-management-system}
+    access-token-validity-minutes: ${JWT_ACCESS_TOKEN_VALIDITY_MINUTES:15}
+    refresh-token-validity-days: ${JWT_REFRESH_TOKEN_VALIDITY_DAYS:7}
+
+logging:
+  level:
+    org.springframework.security: INFO
+    org.hibernate.SQL: INFO
+    org.hibernate.orm.jdbc.bind: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"

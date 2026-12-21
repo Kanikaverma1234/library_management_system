@@ -1,0 +1,15 @@
+spring:
+  jpa:
+    show-sql: true
+  flyway:
+    clean-disabled: false
+
+app:
+  diagnostics:
+    dashboard-enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.librarymanagement: DEBUG
+    org.springframework.security: TRACE

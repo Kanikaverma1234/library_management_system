@@ -1,0 +1,17 @@
+target/
+frontend/node_modules/
+.idea/
+.vscode/
+*.iml
+.DS_Store
+.env
+.env.*
+*.log
+
+# Playwright
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
